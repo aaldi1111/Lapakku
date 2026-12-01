@@ -1,0 +1,11 @@
+id_transaksi,tanggal,produk,kategori,modal,harga_jual,terjual,saluran
+T001,2026-11-02,Keripik Pisang 250g,Camilan,9000,15000,20,Langsung
+T002,2026-11-02,Seblak Kering,Camilan,8000,14000,12,Online
+T003,2026-11-03,Kopi Susu Botol,Minuman,7000,13000,15,Langsung
+T004,2026-11-03,Nasi Ayam Geprek,Makanan,12000,18000,10,Online
+T005,2026-11-04,Brownies Kotak,Camilan,22000,35000,5,Online
+T006,2026-11-05,Es Teh Jumbo,Minuman,3000,6000,30,Langsung
+T007,2026-11-06,Roti Bakar Coklat,Makanan,6000,10000,12,Langsung
+T008,2026-11-07,Kopi Susu Botol,Minuman,7000,13000,18,Online
+T009,2026-11-08,Basreng Pedas,Camilan,7000,12000,25,Online
+T010,2026-11-09,Mie Goreng Spesial,Makanan,7000,12000,14,Langsung
