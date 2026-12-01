@@ -35,7 +35,7 @@ class UsahaService:
         return t
 
     def hapus(self, id_transaksi):
-        """Menghapus transaksi berdasarkan ID."""
+        """Menghapus transaksi berdasarkan ID. """
         t = self.cari_id(id_transaksi)
         if t is None:
             raise ValueError(f"ID {id_transaksi} tidak ditemukan.")

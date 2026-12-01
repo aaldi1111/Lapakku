@@ -87,7 +87,7 @@ def menu_cari(service):
         tampilkan(hasil)
 
 def menu_urut(service):
-    """Memilih kolom dan arah, lalu menampilkan data terurut (tidak mengubah file)."""
+    """Memilih kolom dan arah, lalu menampilkan data terurut (tidak mengubah file). """
     kolom = pilih_opsi("Urutkan berdasarkan",
                        ["tanggal", "produk", "modal", "harga_jual", "terjual"])
     arah = pilih_opsi("Arah", ["Naik (kecil ke besar / A-Z)", "Turun (besar ke kecil / Z-A)"])

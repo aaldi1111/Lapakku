@@ -25,6 +25,6 @@ class Transaksi:
     saluran: str
 
     def ke_dict(self):
-        """Mengubah  objek jadi dict untuk ditulis ke CSV."""
+        """Mengubah  objek jadi dict untuk ditulis ke CSV. """
         return asdict(self)
 
