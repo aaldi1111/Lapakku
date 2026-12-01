@@ -1,7 +1,6 @@
 """Modul models: definisi objek data."""
 from dataclasses import dataclass, asdict
 
-
 @dataclass
 class Transaksi:
     """Satu baris catatan penjualan.

@@ -86,6 +86,14 @@ def menu_cari(service):
     if hasil:
         tampilkan(hasil)
 
+def menu_urut(service):
+    """Memilih kolom dan arah, lalu menampilkan data terurut (tidak mengubah file)."""
+    kolom = pilih_opsi("Urutkan berdasarkan",
+                       ["tanggal", "produk", "modal", "harga_jual", "terjual"])
+    arah = pilih_opsi("Arah", ["Naik (kecil ke besar / A-Z)", "Turun (besar ke kecil / Z-A)"])
+    hasil = service.urutkan(kolom, menurun=arah.startswith("Turun"))
+    tampilkan(hasil)
+
 
 def main():
     folder = os.path.dirname(os.path.abspath(__file__))
@@ -100,6 +108,7 @@ def main():
         print("2. Tambah transaksi")
         print("3. Hapus transaksi")
         print("4. Cari data")
+        print("5.Urutkan data")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -111,6 +120,8 @@ def main():
             menu_hapus(service, penyimpanan)
         elif pilihan == "4":
             menu_cari(service)
+        elif pilihan == "5":
+            menu_urut(service)
         elif pilihan == "0":
             print("Sampai jumpa.")
             break

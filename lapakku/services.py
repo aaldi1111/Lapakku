@@ -9,6 +9,18 @@ from .validasi import validasi_transaksi
 class UsahaService:
     """Mengelola kumpulan Transaksi."""
 
+     # kolom -> fungsi pengambil nilai untuk sorting (lambda)
+    KOLOM_URUT = {
+            "id_transaksi": lambda t: t.id_transaksi,
+            "tanggal": lambda t: t.tanggal,  # YYYY-MM-DD aman diurutkan sebagai teks
+            "produk": lambda t: t.produk.lower(),
+            "kategori": lambda t: t.kategori.lower(),
+            "modal": lambda t: t.modal,
+            "harga_jual": lambda t: t.harga_jual,
+            "terjual": lambda t: t.terjual,
+            "saluran": lambda t: t.saluran.lower(),
+        }
+
     def __init__(self, data=None):
         self.data = list(data or [])
 
@@ -59,4 +71,31 @@ class UsahaService:
                         hasil.append(t)
                         break  # sudah cocok, tidak perlu cek kolom lain
             return hasil
+    
+    def urutkan(self, kolom, menurun=False):
+            """Mengurutkan data dengan bubble sort (sederhana, tapi lambat O(n^2)).
+    
+            Args:
+                kolom: nama kolom yang diurutkan (harus ada di KOLOM_URUT).
+                menurun: True untuk urutan besar ke kecil / Z ke A.
+    
+            Returns:
+                list baru yang sudah terurut (data asli tidak berubah).
+    
+            Raises:
+                ValueError: jika nama kolom tidak dikenal.
+            """
+            if kolom not in self.KOLOM_URUT:
+                raise ValueError(f"Kolom '{kolom}' tidak dikenal.")
+            key = self.KOLOM_URUT[kolom]
+            hasil = list(self.data)
+            n = len(hasil)
+            for i in range(n):
+                for j in range(n - i - 1):
+                    a, b = key(hasil[j]), key(hasil[j + 1])
+                    tukar = a < b if menurun else a > b
+                    if tukar:
+                        hasil[j], hasil[j + 1] = hasil[j + 1], hasil[j]
+            return hasil
+    
     
