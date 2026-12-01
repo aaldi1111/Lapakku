@@ -47,7 +47,7 @@ class PenyimpananCSV:
         return hasil
 
     def simpan(self, daftar):
-        """Mode 'w': menimpa file CSV dengan data terbaru."""
+        """Mode 'w': menimpa file CSV dengan data terbaru. """
         with open(self.path_data, "w", newline="", encoding="utf-8") as f:
             penulis = csv.DictWriter(f, fieldnames=KOLOM)
             penulis.writeheader()

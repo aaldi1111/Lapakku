@@ -1,4 +1,4 @@
-"""Modul validasi: pengecekan input sebelum data disimpan."""
+"""Modul validasi: pengecekan input sebelum data disimpan. """
 from datetime import datetime
 
 from .models import Transaksi
