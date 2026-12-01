@@ -1,7 +1,7 @@
 """Titik masuk aplikasi LapakKu (versi terminal).
 
 Jalankan: python main.py
-Menu saat ini: lihat semua data, tambah transaksi, hapus transaksi.
+Menu saat ini: lihat semua data, tambah, hapus, dan cari data.
 """
 import os
 
@@ -75,6 +75,18 @@ def menu_hapus(service, penyimpanan):
     print("Berhasil dihapus.")
 
 
+def menu_cari(service):
+    """Meminta kata kunci dan kolom, lalu menampilkan hasil pencarian."""
+    kata = input("\nKata kunci: ")
+    kolom_menu = ["Semua kolom", "produk", "kategori", "saluran"]
+    pilihan = pilih_opsi("Cari di kolom", kolom_menu)
+    kolom = None if pilihan == "Semua kolom" else pilihan
+    hasil = service.cari_kata_kunci(kata, kolom)
+    print(f"\nDitemukan {len(hasil)} data.")
+    if hasil:
+        tampilkan(hasil)
+
+
 def main():
     folder = os.path.dirname(os.path.abspath(__file__))
     penyimpanan = PenyimpananCSV(os.path.join(folder, "data", "transaksi.csv"))
@@ -87,6 +99,7 @@ def main():
         print("1. Lihat semua data")
         print("2. Tambah transaksi")
         print("3. Hapus transaksi")
+        print("4. Cari data")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -96,6 +109,8 @@ def main():
             menu_tambah(service, penyimpanan)
         elif pilihan == "3":
             menu_hapus(service, penyimpanan)
+        elif pilihan == "4":
+            menu_cari(service)
         elif pilihan == "0":
             print("Sampai jumpa.")
             break

@@ -1,4 +1,4 @@
-"""Modul services: logika data (VERSI PROGRES 1).
+"""Modul services: logika data 
 
 Sudah ada : tambah, hapus, cari ID.
 Belum ada : ubah data, pengurutan, pencarian kata kunci, filter, total omzet/laba.
@@ -36,3 +36,27 @@ class UsahaService:
             if t.id_transaksi == target:
                 return t
         return None
+    
+    def cari_kata_kunci(self, kata, kolom=None):
+            """Mencari kata kunci (substring, tidak peka huruf besar/kecil).
+    
+            Args:
+                kata: kata kunci yang dicari. Kosong -> semua data dikembalikan.
+                kolom: nama kolom tertentu (mis. "produk"). None -> cari di
+                       id_transaksi, produk, kategori, dan saluran.
+    
+            Returns:
+                list Transaksi yang cocok.
+            """
+            kata = kata.strip().lower()
+            if not kata:
+                return list(self.data)
+            kolom_cari = [kolom] if kolom else ["id_transaksi", "produk", "kategori", "saluran"]
+            hasil = []
+            for t in self.data:  # linear search: cek satu per satu
+                for k in kolom_cari:
+                    if kata in str(getattr(t, k)).lower():
+                        hasil.append(t)
+                        break  # sudah cocok, tidak perlu cek kolom lain
+            return hasil
+    
