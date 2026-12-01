@@ -1,42 +1,4 @@
-""" Unit test (VERSI PROGRES 1): baru 4 test.
-
-TODO: test pencarian, pengurutan, filter, total, dan storage.
-Jalankan: python -m unittest -v
-"""
-import unittest
-
-from lapakku.models import Transaksi
-from lapakku.services import UsahaService
-from lapakku.validasi import validasi_transaksi
-
-
-class TestDasar(unittest.TestCase):
-    def setUp(self):
-        self.s = UsahaService([
-            Transaksi("T001", "2026-11-01", "Keripik", "Camilan", 9000, 15000, 20, "Langsung"),
-        ])
-
-    def test_validasi_harga_negatif(self):
-        with self.assertRaises(ValueError):
-            validasi_transaksi("T010", "2026-11-05", "X", "Camilan", -1, 1000, 5, "Online")
-
-    def test_validasi_kategori_di_luar_pilihan(self):
-        with self.assertRaises(ValueError):
-            validasi_transaksi("T010", "2026-11-05", "X", "Aksesori", 1000, 2000, 5, "Online")
-
-    def test_id_duplikat_ditolak(self):
-        with self.assertRaises(ValueError):
-            self.s.tambah("T001", "2026-11-05", "X", "Camilan", 1, 2, 3, "Online")
-
-    def test_hapus(self):
-        self.s.hapus("t001")
-        self.assertEqual(self.s.data, [])
-
-    """Unit test (VERSI PROGRES 3): 10 test.
-
-TODO: test filter, total, dan storage.
-Jalankan: python -m unittest -v
-"""
+"""Unit test : 14 test."""
 import unittest
 
 from lapakku.models import Transaksi
@@ -97,9 +59,22 @@ class TestDasar(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._service_tiga_data().urutkan("warna")
 
+    def test_hitung_total_args(self):
+        self.assertEqual(UsahaService.hitung_total(1, 2, 3, 4), 10)
 
-if __name__ == "__main__":
-    unittest.main()
+    def test_total_omzet_dan_laba(self):
+        s = self._service_tiga_data()
+        # omzet: 13000*15 + 15000*20 + 35000*5 = 670000
+        self.assertEqual(s.total_omzet(), 670000)
+        # laba: 6000*15 + 6000*20 + 13000*5 = 275000
+        self.assertEqual(s.total_laba(), 275000)
+
+    def test_filter_kwargs_gabungan(self):
+        hasil = self._service_tiga_data().filter_data(saluran="online", laba_min=100000)
+        self.assertEqual([t.id_transaksi for t in hasil], ["T001"])
+
+    def test_filter_tanpa_kriteria_kembalikan_semua(self):
+        self.assertEqual(len(self._service_tiga_data().filter_data()), 3)
 
 
 if __name__ == "__main__":

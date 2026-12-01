@@ -24,7 +24,17 @@ class Transaksi:
     terjual: int
     saluran: str
 
+    def omzet(self):
+            """Omzet = harga jual x terjual."""
+            return self.harga_jual * self.terjual
+    
+    def laba(self):
+            """Laba = (harga jual - modal) x terjual. Bisa negatif jika rugi."""
+            return (self.harga_jual - self.modal) * self.terjual
+    
     def ke_dict(self):
         """Mengubah  objek jadi dict untuk ditulis ke CSV. """
         return asdict(self)
+
+    
 

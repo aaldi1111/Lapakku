@@ -98,4 +98,40 @@ class UsahaService:
                         hasil[j], hasil[j + 1] = hasil[j + 1], hasil[j]
             return hasil
     
+    # ---------- Agregasi (*args) ----------
+    @staticmethod
+    def hitung_total(*args):
+            """Menjumlahkan sejumlah angka. Contoh: hitung_total(1, 2, 3) -> 6."""
+            return sum(args)
+    
+    def total_omzet(self, data=None):
+            """Total omzet dari data (default: semua data)."""
+            data = self.data if data is None else data
+            return self.hitung_total(*(t.omzet() for t in data))
+    
+    def total_laba(self, data=None):
+            """Total laba dari data (default: semua data)."""
+            data = self.data if data is None else data
+            return self.hitung_total(*(t.laba() for t in data))
+    
+    def total_terjual(self, data=None):
+            """Total unit terjual dari data (default: semua data)."""
+            data = self.data if data is None else data
+            return self.hitung_total(*(t.terjual for t in data))
+    
+        # ---------- Filter (**kwargs) ----------
+    def filter_data(self, **kriteria):
+            """Menyaring data. Semua kriteria opsional (boleh sebagian saja):
+            kategori, saluran, laba_min.
+    
+            Contoh: filter_data(kategori="Camilan", laba_min=100000)
+            """
+            hasil = self.data
+            if kriteria.get("kategori"):
+                hasil = [t for t in hasil if t.kategori.lower() == kriteria["kategori"].lower()]
+            if kriteria.get("saluran"):
+                hasil = [t for t in hasil if t.saluran.lower() == kriteria["saluran"].lower()]
+            if kriteria.get("laba_min") is not None:
+                hasil = list(filter(lambda t: t.laba() >= kriteria["laba_min"], hasil))
+            return list(hasil)
     

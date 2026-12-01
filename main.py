@@ -94,6 +94,36 @@ def menu_urut(service):
     hasil = service.urutkan(kolom, menurun=arah.startswith("Turun"))
     tampilkan(hasil)
 
+def cetak_total(service, data=None):
+    """Mencetak total terjual, omzet, dan laba dari data (default: semua)."""
+    print(f"Total terjual: {service.total_terjual(data)} unit")
+    print(f"Total omzet  : {rupiah(service.total_omzet(data))}")
+    print(f"Total laba   : {rupiah(service.total_laba(data))}")
+
+
+def menu_filter(service):
+    """Menyaring data berdasarkan kategori, saluran, dan laba minimum."""
+    kategori = pilih_opsi("Kategori", ["Semua"] + DAFTAR_KATEGORI)
+    saluran = pilih_opsi("Saluran", ["Semua"] + DAFTAR_SALURAN)
+    laba_min = input("Laba minimum per transaksi (Enter = lewati): ").strip()
+
+    kriteria = {}
+    if kategori != "Semua":
+        kriteria["kategori"] = kategori
+    if saluran != "Semua":
+        kriteria["saluran"] = saluran
+    if laba_min:
+        try:
+            kriteria["laba_min"] = int(laba_min)
+        except ValueError:
+            print("Gagal: laba minimum harus berupa angka bulat.")
+            return
+
+    hasil = service.filter_data(**kriteria)  # **kwargs: hanya kriteria yang diisi
+    print(f"\nDitemukan {len(hasil)} data.")
+    if hasil:
+        tampilkan(hasil)
+        cetak_total(service, hasil)
 
 def main():
     folder = os.path.dirname(os.path.abspath(__file__))
@@ -108,7 +138,9 @@ def main():
         print("2. Tambah transaksi")
         print("3. Hapus transaksi")
         print("4. Cari data")
-        print("5.Urutkan data")
+        print("5. Urutkan data")
+        print("6. lihat total omzet dan laba")
+        print("7. filter data")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -122,6 +154,11 @@ def main():
             menu_cari(service)
         elif pilihan == "5":
             menu_urut(service)
+        elif pilihan == "6":
+            print()
+            cetak_total(service)
+        elif pilihan == "7":
+            menu_filter(service)
         elif pilihan == "0":
             print("Sampai jumpa.")
             break
