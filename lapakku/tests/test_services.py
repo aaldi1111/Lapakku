@@ -1,8 +1,11 @@
-"""Unit test : 14 test."""
+"""Unit test services (VERSI PROGRES 6): 21 test. Test storage ada di test_storage.py.
+
+Jalankan: python -m unittest -v
+"""
 import unittest
 
 from lapakku.models import Transaksi
-from lapakku.services import UsahaService
+from lapakku.services import UsahaService, merge_sort
 from lapakku.validasi import validasi_transaksi
 
 

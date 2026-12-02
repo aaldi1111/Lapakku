@@ -5,6 +5,34 @@ Belum ada : ubah data, pengurutan, pencarian kata kunci, filter, total omzet/lab
 """
 from .validasi import validasi_transaksi
 
+def merge_sort(items, key=lambda x: x, reverse=False):
+    """Merge sort (O(n log n)), stabil, tanpa mengubah list asli.
+
+    Args:
+        items: list yang diurutkan.
+        key: fungsi (lambda) pengambil nilai pembanding.
+        reverse: True untuk urutan menurun.
+
+    Returns:
+        list baru yang sudah terurut.
+    """
+    if len(items) <= 1:
+        return list(items)
+    tengah = len(items) // 2
+    kiri = merge_sort(items[:tengah], key, reverse)    # urutkan separuh kiri
+    kanan = merge_sort(items[tengah:], key, reverse)   # urutkan separuh kanan
+    hasil, i, j = [], 0, 0
+    while i < len(kiri) and j < len(kanan):            # gabungkan dua bagian
+        a, b = key(kiri[i]), key(kanan[j])
+        ambil_kiri = a >= b if reverse else a <= b     # <= / >= menjaga urutan stabil
+        if ambil_kiri:
+            hasil.append(kiri[i]); i += 1
+        else:
+            hasil.append(kanan[j]); j += 1
+    hasil.extend(kiri[i:])
+    hasil.extend(kanan[j:])
+    return hasil
+
 
 class UsahaService:
     """Mengelola kumpulan Transaksi."""
@@ -42,12 +70,23 @@ class UsahaService:
         self.data.remove(t)
 
     def cari_id(self, id_transaksi):
-        """Mencari transaksi berdasarkan ID dengan loop biasa (linear)."""
-        target = str(id_transaksi).strip().upper()
-        for t in self.data:
-            if t.id_transaksi == target:
-                return t
-        return None
+           """Mencari transaksi berdasarkan ID dengan binary search (O(log n)).
+   
+           Data diurutkan dulu berdasarkan ID, lalu dicari dengan membagi dua.
+           """
+           target = str(id_transaksi).strip().upper()
+           terurut = merge_sort(self.data, key=lambda t: t.id_transaksi)
+           kiri, kanan = 0, len(terurut) - 1
+           while kiri <= kanan:
+               tengah = (kiri + kanan) // 2
+               if terurut[tengah].id_transaksi == target:
+                   return terurut[tengah]
+               if terurut[tengah].id_transaksi < target:
+                   kiri = tengah + 1
+               else:
+                   kanan = tengah - 1
+           return None
+   
     
     def cari_kata_kunci(self, kata, kolom=None):
             """Mencari kata kunci (substring, tidak peka huruf besar/kecil).
@@ -98,26 +137,42 @@ class UsahaService:
                         hasil[j], hasil[j + 1] = hasil[j + 1], hasil[j]
             return hasil
     
+    def urutkan(self, kolom, menurun=False):
+            """Mengurutkan data dengan merge sort.
+    
+            Returns:
+                list baru yang sudah terurut (data asli tidak berubah).
+    
+            Raises:
+                ValueError: jika nama kolom tidak dikenal.
+            """
+            if kolom not in self.KOLOM_URUT:
+                raise ValueError(f"Kolom '{kolom}' tidak dikenal.")
+            return merge_sort(self.data, key=self.KOLOM_URUT[kolom], reverse=menurun)
+    
     # ---------- Agregasi (*args) ----------
     @staticmethod
     def hitung_total(*args):
             """Menjumlahkan sejumlah angka. Contoh: hitung_total(1, 2, 3) -> 6."""
             return sum(args)
     
+    def _jumlahkan(self, ambil_nilai, data=None):
+            """Helper: menjumlahkan ambil_nilai(t) untuk semua t di data (default: semua)."""
+            data = self.data if data is None else data
+            return self.hitung_total(*(ambil_nilai(t) for t in data))
+    
     def total_omzet(self, data=None):
             """Total omzet dari data (default: semua data)."""
-            data = self.data if data is None else data
-            return self.hitung_total(*(t.omzet() for t in data))
+            return self._jumlahkan(lambda t: t.omzet(), data)
     
     def total_laba(self, data=None):
             """Total laba dari data (default: semua data)."""
-            data = self.data if data is None else data
-            return self.hitung_total(*(t.laba() for t in data))
+            return self._jumlahkan(lambda t: t.laba(), data)
     
     def total_terjual(self, data=None):
             """Total unit terjual dari data (default: semua data)."""
-            data = self.data if data is None else data
-            return self.hitung_total(*(t.terjual for t in data))
+            return self._jumlahkan(lambda t: t.terjual, data)
+    
     
         # ---------- Filter (**kwargs) ----------
     def filter_data(self, **kriteria):
@@ -127,10 +182,10 @@ class UsahaService:
             Contoh: filter_data(kategori="Camilan", laba_min=100000)
             """
             hasil = self.data
-            if kriteria.get("kategori"):
-                hasil = [t for t in hasil if t.kategori.lower() == kriteria["kategori"].lower()]
-            if kriteria.get("saluran"):
-                hasil = [t for t in hasil if t.saluran.lower() == kriteria["saluran"].lower()]
+            for atribut in ("kategori", "saluran"):  # satu loop untuk kriteria teks
+                if kriteria.get(atribut):
+                    hasil = [t for t in hasil
+                             if getattr(t, atribut).lower() == kriteria[atribut].lower()]
             if kriteria.get("laba_min") is not None:
                 hasil = list(filter(lambda t: t.laba() >= kriteria["laba_min"], hasil))
             return list(hasil)
