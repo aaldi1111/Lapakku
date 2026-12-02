@@ -94,6 +94,28 @@ class TestDasar(unittest.TestCase):
         with self.assertRaises(ValueError):
             self._service_tiga_data().ubah("T999", terjual=1)
 
+    def test_merge_sort_stabil(self):
+        # dua data sama-sama bernilai 1: urutan aslinya ("a" sebelum "b") harus tetap
+        data = [("a", 1), ("b", 1), ("c", 0)]
+        self.assertEqual(merge_sort(data, key=lambda x: x[1]),
+                         [("c", 0), ("a", 1), ("b", 1)])
+
+    def test_merge_sort_kosong_dan_satu_elemen(self):
+        self.assertEqual(merge_sort([]), [])
+        self.assertEqual(merge_sort([5]), [5])
+
+    def test_merge_sort_sama_dengan_sorted_bawaan(self):
+        angka = [9, 3, 7, 3, 1, 8, 2, 2, 10]
+        self.assertEqual(merge_sort(angka), sorted(angka))
+        self.assertEqual(merge_sort(angka, reverse=True), sorted(angka, reverse=True))
+
+    def test_binary_search_cari_id(self):
+        s = self._service_tiga_data()  # urutan awal T003, T001, T002 (belum terurut)
+        self.assertEqual(s.cari_id("T001").produk, "Keripik")
+        self.assertEqual(s.cari_id("t003").produk, "Kopi")   # ID terbesar
+        self.assertEqual(s.cari_id("T002").produk, "Brownies")
+        self.assertIsNone(s.cari_id("T999"))
+
 
 if __name__ == "__main__":
     unittest.main()
