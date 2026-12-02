@@ -135,3 +135,23 @@ class UsahaService:
                 hasil = list(filter(lambda t: t.laba() >= kriteria["laba_min"], hasil))
             return list(hasil)
     
+    def ubah(self, id_transaksi, **perubahan):
+            """Mengubah field transaksi yang sudah ada (ID tidak bisa diubah).
+    
+            Contoh: ubah("T001", terjual=25, harga_jual=16000)
+    
+            Raises:
+                ValueError: jika ID tidak ditemukan atau nilai baru tidak valid.
+                            Data lama tetap utuh kalau validasi gagal.
+            """
+            lama = self.cari_id(id_transaksi)
+            if lama is None:
+                raise ValueError(f"ID {id_transaksi} tidak ditemukan.")
+            nilai = lama.ke_dict()
+            nilai.update(perubahan)
+            nilai["id_transaksi"] = lama.id_transaksi  # ID dikunci
+            baru = validasi_transaksi(**nilai)          # validasi dulu sebelum mengganti
+            self.data[self.data.index(lama)] = baru
+            return baru
+    
+    

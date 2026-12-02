@@ -76,6 +76,21 @@ class TestDasar(unittest.TestCase):
     def test_filter_tanpa_kriteria_kembalikan_semua(self):
         self.assertEqual(len(self._service_tiga_data().filter_data()), 3)
 
+    def test_ubah_field(self):
+        s = self._service_tiga_data()
+        s.ubah("t001", terjual=25)
+        self.assertEqual(s.cari_id("T001").terjual, 25)
+
+    def test_ubah_nilai_negatif_ditolak_data_lama_utuh(self):
+        s = self._service_tiga_data()
+        with self.assertRaises(ValueError):
+            s.ubah("T001", modal=-5)
+        self.assertEqual(s.cari_id("T001").modal, 9000)
+
+    def test_ubah_id_tidak_ada(self):
+        with self.assertRaises(ValueError):
+            self._service_tiga_data().ubah("T999", terjual=1)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -125,6 +125,32 @@ def menu_filter(service):
         tampilkan(hasil)
         cetak_total(service, hasil)
 
+def menu_ubah(service, penyimpanan):
+    """Mengubah satu field dari transaksi yang sudah ada."""
+    id_ = input("ID yang diubah: ")
+    t = service.cari_id(id_)
+    if t is None:
+        print(f"Gagal: ID {id_.strip().upper()} tidak ditemukan.")
+        return
+    tampilkan([t])
+    field = pilih_opsi("Field yang diubah", ["tanggal", "produk", "kategori", "modal",
+                                             "harga_jual", "terjual", "saluran"])
+    if field == "kategori":
+        nilai = pilih_opsi("Kategori baru", DAFTAR_KATEGORI)
+    elif field == "saluran":
+        nilai = pilih_opsi("Saluran baru", DAFTAR_SALURAN)
+    else:
+        nilai = input(f"{field} baru: ")
+    try:
+        service.ubah(id_, **{field: nilai})
+    except ValueError as err:
+        print("Gagal:", err)
+        return
+    penyimpanan.simpan(service.data)
+    penyimpanan.catat_log(f"UBAH {t.id_transaksi} ({field})")
+    print("Berhasil diubah.")
+
+
 def main():
     folder = os.path.dirname(os.path.abspath(__file__))
     penyimpanan = PenyimpananCSV(os.path.join(folder, "data", "transaksi.csv"))
@@ -141,6 +167,7 @@ def main():
         print("5. Urutkan data")
         print("6. lihat total omzet dan laba")
         print("7. filter data")
+        print("8. Ubah transaksi")
         print("0. Keluar")
         pilihan = input("Pilih menu: ").strip()
 
@@ -159,6 +186,8 @@ def main():
             cetak_total(service)
         elif pilihan == "7":
             menu_filter(service)
+        elif pilihan == "8":
+            menu_ubah(service, penyimpanan)
         elif pilihan == "0":
             print("Sampai jumpa.")
             break

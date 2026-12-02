@@ -1,5 +1,5 @@
 id_transaksi,tanggal,produk,kategori,modal,harga_jual,terjual,saluran
-T001,2026-11-02,Keripik Pisang 250g,Camilan,9000,15000,20,Langsung
+T001,2026-11-02,Keripik Pisang 250g,Camilan,10000,15000,20,Langsung
 T002,2026-11-02,Seblak Kering,Camilan,8000,14000,12,Online
 T003,2026-11-03,Kopi Susu Botol,Minuman,7000,13000,15,Langsung
 T004,2026-11-03,Nasi Ayam Geprek,Makanan,12000,18000,10,Online
