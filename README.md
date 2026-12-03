@@ -1,12 +1,6 @@
-# LapakKu
-Aplikasi terminal untuk merekap penjualan usaha kecil, dibuat dengan Python
-sebagai proyek akhir mata kuliah Pemrograman Terstruktur.
+# LapakKu - Rekap Jualan Usaha Kecil
+Status: dalam pengerjaan (progres 7: tampilan grafis Tkinter).
 
-## Deskripsi
-LapakKu mencatat setiap penjualan sebagai satu transaksi: produk, kategori,
-
-## Cara Menjalankan
-```
-python main.py
-python -m unittest -v
-``
+- Versi grafis   : `python main.py`
+- Versi terminal : `python main_terminal.py`
+- Unit test      : `python -m unittest -v`

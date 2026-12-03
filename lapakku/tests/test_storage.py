@@ -1,7 +1,7 @@
 """Unit test untuk storage.py (file handling), memakai folder sementara.
 
 Jalankan: python -m unittest -v
- """
+"""
 import os
 import tempfile
 import unittest

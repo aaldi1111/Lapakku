@@ -1,4 +1,4 @@
-"""Unit test services (VERSI PROGRES 6): 21 test. Test storage ada di test_storage.py.
+"""Unit test services (VERSI PROGRES 7): 22 test. Test storage ada di test_storage.py.
 
 Jalankan: python -m unittest -v
 """
@@ -115,6 +115,10 @@ class TestDasar(unittest.TestCase):
         self.assertEqual(s.cari_id("t003").produk, "Kopi")   # ID terbesar
         self.assertEqual(s.cari_id("T002").produk, "Brownies")
         self.assertIsNone(s.cari_id("T999"))
+
+    def test_urut_laba_menurun(self):
+        hasil = [t.id_transaksi for t in self._service_tiga_data().urutkan("laba", menurun=True)]
+        self.assertEqual(hasil, ["T001", "T003", "T002"])  # 120000, 90000, 65000
 
 
 if __name__ == "__main__":
