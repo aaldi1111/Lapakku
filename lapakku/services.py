@@ -1,13 +1,4 @@
-"""Modul services: logika data (VERSI PROGRES 1).
-
-Semua fitur inti sudah ada. Progres 6 = refactoring:
-  - urutkan: bubble sort O(n^2) -> merge_sort O(n log n)
-  - cari_id: loop biasa O(n) -> binary search O(log n)
-  - total_*: kode berulang -> helper _jumlahkan
-  - filter_data: if berulang -> satu loop
-"""
-from .validasi import validasi_transaksi
-
+from .validasi import validasi_transaksi # validasi_transaksi: cek input sebelum disimpan
 
 def merge_sort(items, key=lambda x: x, reverse=False):
     """Merge sort (O(n log n)), stabil, tanpa mengubah list asli.
@@ -56,6 +47,7 @@ class UsahaService:
     }
 
     def __init__(self, data=None):
+        """Menyiapkan daftar data (default kosong)."""
         self.data = list(data or [])
 
     def tambah(self, id_transaksi, tanggal, produk, kategori,

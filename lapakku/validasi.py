@@ -1,7 +1,7 @@
 """Modul validasi: pengecekan input sebelum data disimpan."""
 from datetime import datetime
 
-from .models import Transaksi
+from .models import Transaksi  # Transaksi: objek hasil validasi
 
 # Pilihan yang diizinkan (dipakai juga oleh menu di main.py)
 DAFTAR_KATEGORI = ["Makanan", "Minuman", "Camilan"]

@@ -155,6 +155,7 @@ def menu_ubah(service, penyimpanan):
 
 
 def main():
+    """Menjalankan menu teks sampai pengguna memilih keluar."""
     folder = os.path.dirname(os.path.abspath(__file__))
     penyimpanan = PenyimpananCSV(os.path.join(folder, "data", "transaksi.csv"))
     service = UsahaService(penyimpanan.muat())

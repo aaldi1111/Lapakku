@@ -1,6 +1,6 @@
 """Modul storage: baca/tulis data tabular ke CSV secara permanen."""
 import csv
-from datetime import datetime
+from datetime import datetime # datetime: mencatat waktu pada baris log
 
 from .models import Transaksi
 

@@ -10,6 +10,7 @@ from lapakku.ui import AplikasiLapakKu
 
 
 def main():
+    """Membuat penyimpanan CSV lalu menjalankan jendela utama."""
     folder = os.path.dirname(os.path.abspath(__file__))
     path = os.path.join(folder, "data", "transaksi.csv")
     AplikasiLapakKu(PenyimpananCSV(path)).mainloop()
